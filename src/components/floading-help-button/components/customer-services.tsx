@@ -1,9 +1,7 @@
-import { Button } from "@/components/ui/button";
 import { APP_ROUTES } from "@/config/app-routes";
 import { cn } from "@/lib/utils";
 import { getIcon, IconKey } from "@/utils/icon-map";
-import { ExternalLinkIcon } from "lucide-react";
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import React from "react";
 
 interface Service {
@@ -30,15 +28,22 @@ const services: Service[] = [
   // },
 ];
 
-export default function CustomerServices() {
+interface CustomerServicesProps {
+  onClose: () => void;
+}
+
+export default function CustomerServices({ onClose }: CustomerServicesProps) {
+  const route = useRouter();
   return (
     <section className="grid grid-cols-2 gap-2">
       {services.map((service) => {
         const Icon = getIcon(service.icon);
-
         return (
-          <Link
-            href={service.href}
+          <button
+            onClick={() => {
+              onClose();
+              route.push(service.href);
+            }}
             key={service.title}
             aria-disabled={!service.is_active}
             className={cn("overflow-hidden rounded-lg relative", {
@@ -46,7 +51,7 @@ export default function CustomerServices() {
                 !service.is_active,
             })}
           >
-            <button
+            <div
               className={cn(
                 "flex flex-col p-3 h-full w-full text-left rounded-lg bg-brand-50",
               )}
@@ -60,8 +65,8 @@ export default function CustomerServices() {
                 {service.title}
               </span>
               <p className="text-base text-gray-700">{service.desc}</p>
-            </button>
-          </Link>
+            </div>
+          </button>
         );
       })}
     </section>

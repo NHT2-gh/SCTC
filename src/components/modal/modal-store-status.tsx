@@ -24,7 +24,7 @@ export default function StoreStatusModal() {
   const { endTime, isBreak, canPreorder, isClosed } = useStoreStatus();
   const [isCloseModal, setIsCloseModal] = useState(false);
 
-  if (!isClosed || !isBreak) {
+  if (!isClosed && !isBreak) {
     return null;
   }
   const formattedEndTime = endTime

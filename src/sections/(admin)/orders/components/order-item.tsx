@@ -25,9 +25,7 @@ export default function OrderItemCard({
   onConfirm,
   onCancel,
 }: OrderItemCardProp) {
-  const { data: detailOrder, refetch } = useGetDetailOrder(
-    order.tracking_order,
-  );
+  const { data: detailOrder } = useGetDetailOrder(order.tracking_order);
 
   return (
     <>

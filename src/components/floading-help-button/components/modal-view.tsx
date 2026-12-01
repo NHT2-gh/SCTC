@@ -44,7 +44,7 @@ export default function ModalView({ isOpen, onClose }: ModalViewProps) {
               Sáng Cà Tối Cồn
             </h1>
             <ContactInfo />
-            <CustomerServices />
+            <CustomerServices onClose={onClose} />
             <ListAnnouncement />
           </div>
         </div>
