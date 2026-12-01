@@ -5,6 +5,7 @@ import "simplebar-react/dist/simplebar.min.css";
 import { SidebarProvider } from "@/context/SidebarContext";
 import ToastProvider from "../providers/ToastProvider";
 import { AppProviders } from "../providers/app-providers";
+import { itim } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: {
@@ -20,7 +21,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`text-base dark:bg-gray-900`}>
+      <body className={`text-base dark:bg-gray-900  ${itim.className} `}>
         <AppProviders>
           <SidebarProvider>
             {children}

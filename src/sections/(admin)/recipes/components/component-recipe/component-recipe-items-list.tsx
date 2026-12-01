@@ -26,6 +26,7 @@ export default function ComponentRecipeItemsList() {
   const {
     formState: { isLoading },
     setValue,
+    getValues,
   } = componentRecipeForm;
   return (
     <div className="space-y-2">
@@ -46,13 +47,13 @@ export default function ComponentRecipeItemsList() {
               options:
                 ingredients?.data.map((item) => ({
                   label: `${item.name} ${item.notes ? `(${item.notes})` : ""}`,
-
                   value: item.id,
                 })) || [],
             }}
           />
           <FormField
             form={componentRecipeForm}
+            className="w-fit"
             field={{
               name: `recipe_items.${index}.quantity`,
               type: "number",

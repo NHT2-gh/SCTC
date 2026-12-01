@@ -71,7 +71,6 @@ export default function NumberInput({
         id={id}
         name={name}
         placeholder={placeholder}
-        defaultValue={defaultValue}
         value={inputValue}
         onChange={onChange}
         min={min}

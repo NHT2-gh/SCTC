@@ -119,6 +119,7 @@ export default function MenuDetailPageView({ id }: MenuDetailProps) {
             onChange={(ids) => setResultItemsSearch(ids)}
           />
         )}
+
         <Link href={APP_ROUTES.ADMIN.MENUS.LAYOUTS(id)}>
           <Button>
             <LayoutIcon />
@@ -126,8 +127,12 @@ export default function MenuDetailPageView({ id }: MenuDetailProps) {
           </Button>
         </Link>
       </div>
+      <details className="w-full mb-10">
+        <summary className="text-blue-400 float-end">New Product</summary>
+        <AddProductPageView />
+      </details>
 
-      <section className="grid grid-cols-1 md:grid-cols-[repeat(auto-fill,280px)] gap-3">
+      <section className=" md:columns-3 gap-3">
         {resultItemsSearch?.length > 0
           ? menuItems?.data
               ?.filter((item) => resultItemsSearch?.includes(item.product.id))
@@ -150,10 +155,6 @@ export default function MenuDetailPageView({ id }: MenuDetailProps) {
               />
             ))}
       </section>
-      <details className="w-full">
-        <summary className="text-blue-400 float-end">New Product</summary>
-        <AddProductPageView />
-      </details>
     </MainContainer>
   );
 }

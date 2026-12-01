@@ -187,6 +187,9 @@ export default function ModalProductRecipeEdit({
       <FormProvider {...productRecipeItems}>
         <Form className="block space-y-4" onSubmit={handleSubmit(onSubmit)}>
           <ProductRecipeItemsList />
+          <p className="block font-semibold float-right">
+            Total Cost: {formatCurrency(currentRecipe.cost)}
+          </p>
 
           <div className="space-y-2">
             <FormField
@@ -199,10 +202,6 @@ export default function ModalProductRecipeEdit({
               }}
             />
           </div>
-
-          <p className="mt-4 mb-4 font-semibold">
-            Total Cost: {formatCurrency(currentRecipe.cost)}
-          </p>
 
           {Array.from(itemStateMap.entries()).map(([key, value]) => {
             return (

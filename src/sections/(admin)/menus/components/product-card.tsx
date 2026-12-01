@@ -26,7 +26,7 @@ export default function ProductCard({
   return (
     <article
       className={cn(
-        "space-y-2 max-w-full flex flex-col items-end justify-between p-2 bg-orange-50 rounded-xl  dark:bg-black/50 dark:text-white",
+        "space-y-2 max-w-full mb-3 flex flex-col items-end justify-between p-2 bg-orange-50 rounded-xl  dark:bg-black/50 dark:text-white",
         className,
       )}
     >

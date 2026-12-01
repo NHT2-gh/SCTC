@@ -146,7 +146,7 @@ export function StoreStatusProvider({
 
         isLoading,
 
-        isOpening: false,
+        isOpening: true,
         isBreak: false,
         isClosed: false,
 

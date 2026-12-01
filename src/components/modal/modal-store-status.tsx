@@ -48,7 +48,7 @@ export default function StoreStatusModal() {
               ? ContentMapText[StoreStatusType.break].desc
               : ContentMapText[StoreStatusType.closed].desc
           }` +
-          `${canPreorder ? "\nMấy bạn vẫn có thể đặt trước ... " : ""}  ${formattedEndTime ? `\nThời gian cửa hàng hoạt động lại: ${formattedEndTime}` : ""}` //NEDD UPDATE
+          `${canPreorder ? "\nCục dàng vẫn có thể chọn đặt trước đơn hàng đó nghen 🫶🏻" : "Hẹn gặp mấy bạn lần sau nhé"}  ${formattedEndTime ? `\nThời gian cửa hàng hoạt động lại: ${formattedEndTime}` : ""}` //NEDD UPDATE
         }
         onConfirm={() => setIsCloseModal(true)}
         confirmText={"Tôi đồng ý 👌🏻"}

@@ -40,7 +40,6 @@ export default function ModalAlert({
     <Modal
       isOpen={isOpen}
       onClose={onClose}
-      isFullScreen
       className="max-w-[600px] font-itim w-[90vw] rounded-xl !max-h-fit !min-h-fit p-5 lg:p-10 [&_.modal-content]:!max-h-fit [&_.modal-content]:!min-h-fit"
     >
       <div className="text-center">

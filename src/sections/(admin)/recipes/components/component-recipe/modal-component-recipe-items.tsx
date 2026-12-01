@@ -43,7 +43,7 @@ export default function ModalComponentRecipeItems({
   isOpen,
   onClose,
 }: ModalComponentRecipeItemsProps) {
-  const { setState, getValue, setValue, getState, hasState } =
+  const { setState, setValue, getState, hasState } =
     useItemState<RequestState>();
   const upsertRecipeItems = useUpsertComponentRecipeItems();
   const deleteRecipeItems = useDeleteComponentRecipeItems();
@@ -247,6 +247,9 @@ export default function ModalComponentRecipeItems({
 
           {hasState(StateKey.updateComponent) && (
             <BoxResult state={getState(StateKey.updateComponent)!} />
+          )}
+          {hasState(StateKey.updateInfoRecipt) && (
+            <BoxResult state={getState(StateKey.updateInfoRecipt)!} />
           )}
 
           <Button

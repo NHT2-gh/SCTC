@@ -18,7 +18,7 @@ import {
   PromotionDiscountType,
   PromotionStatusMapText,
 } from "@/types/promotions";
-import { formatCurrency } from "@/utils/format-data";
+import { formatCurrency, formatDateTime } from "@/utils/format-data";
 import { ViewIcon } from "lucide-react";
 import React, { useState } from "react";
 
@@ -64,7 +64,8 @@ export default function PromotionPageView() {
                   : formatCurrency(item.discount_value)}
               </TableCell>
               <TableCell>
-                {item.start_at || "∞"} - {item.end_at || "∞"}
+                {formatDateTime(item.start_at, { withTime: true }) || "∞"} -{" "}
+                {formatDateTime(item.end_at, { withTime: true }) || "∞"}
               </TableCell>
               <TableCell>{PromotionStatusMapText[item.status]}</TableCell>
               <TableCell>

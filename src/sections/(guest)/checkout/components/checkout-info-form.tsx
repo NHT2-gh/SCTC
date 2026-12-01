@@ -37,8 +37,11 @@ export default function CheckoutInfoForm() {
     checkoutFormSchema,
     {
       customer: checkoutInfo.customer,
-      delivery_method:
-        checkoutInfo.delivery_method || DeliveryMethod.pickup_now,
+      delivery_method: !isOpening
+        ? DeliveryMethod.pre_order
+        : checkoutInfo.delivery_method
+          ? checkoutInfo.delivery_method
+          : DeliveryMethod.pickup_now,
       payment_method: checkoutInfo.payment_method || PaymentMethod.QR,
       note: "",
     },
@@ -51,6 +54,7 @@ export default function CheckoutInfoForm() {
   const {
     handleSubmit,
     setValue,
+    getValues,
     formState: { isLoading: formIsLoading },
   } = checkoutForm;
 
@@ -110,6 +114,17 @@ export default function CheckoutInfoForm() {
     setValue("customer", checkoutInfo.customer);
   }, [checkoutInfo]);
 
+  useEffect(() => {
+    setValue(
+      "delivery_method",
+      !isOpening
+        ? DeliveryMethod.pre_order
+        : checkoutInfo.delivery_method
+          ? checkoutInfo.delivery_method
+          : DeliveryMethod.pickup_now,
+    );
+  }, [checkoutInfo.delivery_method, isOpening]);
+
   return (
     <div className="grow flex flex-col gap-4">
       <h2>Thông tin nhận hàng</h2>
@@ -117,10 +132,14 @@ export default function CheckoutInfoForm() {
         items={Object.entries(DeliveryMethod).map(([key, value]) => ({
           value: key,
           label: DeliveryMethodMapText[value],
-          disabled: DeliveryMethod.pickup_now && !isOpening,
+          disabled: DeliveryMethod.pickup_now === value && !isOpening,
         }))}
+        defaultValue={useWatch({
+          name: "delivery_method",
+          control: checkoutForm.control,
+        })}
         onChange={(value) =>
-          checkoutForm.setValue("delivery_method", value as DeliveryMethod)
+          setValue("delivery_method", value as DeliveryMethod)
         }
         className=" p-1"
       />

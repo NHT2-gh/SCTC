@@ -31,6 +31,7 @@ export default function AddProductPageView() {
       id: v4(),
       name: "",
       description: "",
+      product_type: ProductType.coffee,
       selling_price: 0,
       is_active: false,
       image_url: null,
@@ -122,7 +123,7 @@ export default function AddProductPageView() {
         <FormField
           form={addForm}
           field={{
-            name: "info.product_type",
+            name: "product_type",
             type: "select",
             label: "Loại sản phẩm",
             required: true,

@@ -20,7 +20,7 @@ export default function AdminLayout({
   const mainContentMargin = isMobileOpen
     ? "ml-0"
     : isExpanded || isHovered
-      ? "xl:ml-[290px] xl:max-w-[calc(100vw-210px)]"
+      ? "xl:ml-[290px] xl:max-w-[calc(100vw-290px)]"
       : "xl:ml-[90px] xl:max-w-[calc(100vw)]";
   return (
     <AuthProvider>

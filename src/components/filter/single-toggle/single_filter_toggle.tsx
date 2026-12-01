@@ -5,21 +5,23 @@ import { FieldOption } from "@/components/form/type";
 interface SingleFilterButtonGroupProp {
   items: FieldOption[];
   onChange: (value: string | null) => void;
-  value?: string;
+
+  defaultValue?: string;
   className?: string;
   isSelectAll?: boolean;
 }
 
 export default function SingleFilterButtonGroup({
   items,
-  value,
+  defaultValue,
   isSelectAll = false,
   onChange,
   className,
 }: SingleFilterButtonGroupProp) {
   const [currentValue, setCurrentValue] = useState<string | null>(
-    value ? value : String(items[0].value),
+    defaultValue || null,
   );
+
   return (
     <div
       className={cn(
