@@ -192,7 +192,7 @@ class MenuService {
   async upsertProductOptions(
     data: Pick<
       ProductOptionValidation,
-      "menuItemId" | "id" | "limit" | "option_id" | "is_default" | "price"
+      "menuItemId" | "id" | "limit" | "option_id"
     >[],
   ): Promise<MutationResult> {
     const query = supabase.from(this.itemOptionsDetailTable).upsert(
@@ -201,8 +201,6 @@ class MenuService {
         option_id: option.option_id,
         menu_item_id: option.menuItemId,
         limit: option.limit,
-        is_default: option.is_default,
-        price: option.price,
       })),
     );
 

@@ -175,7 +175,7 @@ export default function Bill({
           </li>
 
           <li className="text-start !block mt-4">
-            <span className="font-semibold">Ghi chú:</span>
+            <span className="font-semibold">Ghi chú: </span>
             {data.order.notes ?? " Không có ghi chú"}
           </li>
         </ul>
@@ -207,15 +207,6 @@ export default function Bill({
           paymentMethod={data.order.payment_method}
           tableId={data.order.table_id?.toString() ?? ""}
         />
-
-        {data.order.status === OrderStatus.COMPLETED && (
-          <span
-            style={{
-              backgroundImage: `url(/images/logo/sctc-small-tag.webp)`,
-            }}
-            className="absolute bg-center bg-no-repeat bg-contain opacity-[0.95] aspect-[1.5/7] w-[50px] h-auto left-22 top-5 rotate-[40deg]"
-          />
-        )}
       </div>
     </article>
   );

@@ -35,6 +35,7 @@ import { AddProductOptionForm } from ".";
 import { Edit2Icon, RefreshCcw, Trash2 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { useGetProductOptions } from "@/hooks/queries/use-product";
+import { OptionType, OptionTypeMapText } from "@/types/menu";
 
 export default function MenuItemEditForm({ data }: { data: ProductDetail }) {
   const { refetch } = useGetProductOptions(data.info.id);
@@ -220,7 +221,12 @@ export default function MenuItemEditForm({ data }: { data: ProductDetail }) {
             await upsertProductOptions.mutateAsync(upsert);
           if (upsertProductResult.success)
             showToast.success({ title: "Thành công" });
-        } catch {}
+        } catch {
+          showToast.error({
+            title: "Thêm thất bại",
+            description: "Không thể thêm options",
+          });
+        }
       }
 
       if (deleted) {
@@ -232,7 +238,12 @@ export default function MenuItemEditForm({ data }: { data: ProductDetail }) {
             });
           if (deleteProductOptionResult.success)
             showToast.success({ title: "Xoá thành công" });
-        } catch {}
+        } catch {
+          showToast.error({
+            title: "Xoá thất bại",
+            description: "Không thể xoá options",
+          });
+        }
       }
     }
   };
@@ -323,7 +334,7 @@ export default function MenuItemEditForm({ data }: { data: ProductDetail }) {
 
       {currentOptions && (
         <ComponentCard title={"Options"}>
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col items-end  sm:flex-row sm:items-center sm:justify-between mb-4">
             <SearchSelecter
               onChange={(ids) => handleChangeItems(ids)}
               defaultSelectedOption={currentOptions.map(
@@ -337,6 +348,7 @@ export default function MenuItemEditForm({ data }: { data: ProductDetail }) {
               }}
               disabled={currentOptions.length === 0}
               variant="outline"
+              className="w-fit"
             >
               <RefreshCcw /> Refetch
             </Button>
@@ -351,6 +363,10 @@ export default function MenuItemEditForm({ data }: { data: ProductDetail }) {
                 {
                   title: "Name",
                   key: "name",
+                },
+                {
+                  title: "Type",
+                  key: "type",
                 },
                 { title: "Description", key: "desc" },
                 {
@@ -376,8 +392,11 @@ export default function MenuItemEditForm({ data }: { data: ProductDetail }) {
               {currentOptions.map((option, index) => (
                 <TableRow key={option.id}>
                   <TableCell>{option.option_name}</TableCell>
-                  <TableCell>{option.description}</TableCell>
+                  <TableCell>
+                    {OptionTypeMapText[option.option_type as OptionType]}
+                  </TableCell>
 
+                  <TableCell>{option.description}</TableCell>
                   <TableCell>{formatCurrency(option.price)}</TableCell>
                   <TableCell>
                     <InputNumber

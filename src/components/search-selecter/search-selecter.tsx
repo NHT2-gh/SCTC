@@ -35,7 +35,7 @@ export default function SearchSelecter({
   const data = optionsData?.data;
 
   return (
-    <div className="flex items-center gap-3 my-4">
+    <div className="flex w-full items-center gap-3 my-4">
       <div className="relative w-full max-w-[500px]">
         <SearchBar
           className="h-10 w-full border-[1.5px] bg-amber-50"

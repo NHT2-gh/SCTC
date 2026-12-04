@@ -13,14 +13,12 @@ import { FilterValue } from "@/components/filter/filter-box-render/type";
 interface Props {
   variants: SelectedOption[];
   update: (key: string, value: FilterValue) => void;
-  remove: (key: string) => void;
   value: Record<string, FilterValue>;
 }
 
 export default function ProductVariantOptions({
   variants,
   update,
-  remove,
   value,
 }: Props) {
   return (
@@ -32,11 +30,6 @@ export default function ProductVariantOptions({
         )}
       >
         {OptionTypeMapText["variant"]}
-
-        <div className="flex items-center gap-1 font-itim bg-brand-300/30 rounded-full py-1 px-2">
-          <InfoIcon size={16} className="text-[10px]" />
-          Chỉ được upsize khi mua mang đi
-        </div>
       </Label>
 
       <div className="flex flex-wrap gap-2.5">

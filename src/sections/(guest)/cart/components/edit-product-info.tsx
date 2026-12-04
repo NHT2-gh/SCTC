@@ -241,7 +241,6 @@ export default function EditProductInfo({
             <ProductVariantOptions
               variants={productOptions.data.variant}
               update={updateFilter}
-              remove={removeFilter}
               value={filterValues}
             />
           )}

@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Bill } from "../components";
-import { OrderDetail } from "@/types/order";
+import { OrderDetail, OrderStatus } from "@/types/order";
 import { ArrowLeftIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { APP_ROUTES } from "@/config/app-routes";

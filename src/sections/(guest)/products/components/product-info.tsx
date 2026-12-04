@@ -187,7 +187,7 @@ export default function ProductInfo({
       <div className="rounded-tl-[1.875rem] grow flex flex-col rounded-tr-[1.875rem] bg-[#FFFAEA]">
         <div className="space-y-3 p-5 grow">
           <div className="">
-            <div className="flex justify-between">
+            <div className="flex justify-between gap-1">
               <h1
                 className={cn(
                   "font-medium leading-tight line-clamp-2 text-[1.25rem] text-[#8D1111]",
@@ -212,7 +212,6 @@ export default function ProductInfo({
             <ProductVariantOptions
               variants={options.variant}
               update={updateFilter}
-              remove={removeFilter}
               value={filterValues}
             />
           )}

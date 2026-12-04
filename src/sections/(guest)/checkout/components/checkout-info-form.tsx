@@ -37,11 +37,7 @@ export default function CheckoutInfoForm() {
     checkoutFormSchema,
     {
       customer: checkoutInfo.customer,
-      delivery_method: !isOpening
-        ? DeliveryMethod.pre_order
-        : checkoutInfo.delivery_method
-          ? checkoutInfo.delivery_method
-          : DeliveryMethod.pickup_now,
+      delivery_method: DeliveryMethod.pickup_now,
       payment_method: checkoutInfo.payment_method || PaymentMethod.QR,
       note: "",
     },
@@ -54,7 +50,6 @@ export default function CheckoutInfoForm() {
   const {
     handleSubmit,
     setValue,
-    getValues,
     formState: { isLoading: formIsLoading },
   } = checkoutForm;
 
