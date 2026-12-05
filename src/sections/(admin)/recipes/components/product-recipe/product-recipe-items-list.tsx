@@ -39,12 +39,11 @@ export default function ProductRecipeItemsList() {
 
   return (
     <div className="space-y-2">
-      {errors?.recipe_items?.message ? (
-        <p className="text-red-500">{errors?.recipe_items?.message}</p>
-      ) : productRecipeItems.length > 0 ? (
+      <DataState isEmpty={productRecipeItems.length === 0} />
+      {productRecipeItems.length > 0 &&
         productRecipeItems.map((field, index) => (
           <div key={field.id}>
-            <div className="flex gap-4 items-center">
+            <div className="flex gap-2 md:gap-4 items-center">
               {field.ingredient_id && (
                 <FormField
                   form={productRecipeForm}
@@ -140,7 +139,7 @@ export default function ProductRecipeItemsList() {
                           />
                           {item.ingredients?.cost_per_unit && (
                             <TextInput
-                              className="w-fit"
+                              className="w-fit hidden md:block"
                               type={"text"}
                               readOnly
                               value={formatCurrency(
@@ -183,10 +182,7 @@ export default function ProductRecipeItemsList() {
               </ul>
             )}
           </div>
-        ))
-      ) : (
-        <div className="text-center">Chưa có thành phần</div>
-      )}
+        ))}
 
       <DataState
         isLoading={ingredientsLoading || componentsLoading || isLoading}

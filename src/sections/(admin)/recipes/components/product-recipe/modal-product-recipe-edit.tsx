@@ -24,7 +24,13 @@ import { FormField } from "@/components/form";
 import { CheckCircle2, X } from "lucide-react";
 import { mapErrorToMessage } from "@/lib/error/app-error";
 import { RequestState } from "@/types/common";
-import { ItemStateMap } from "@/hooks/use-item-state";
+import { ItemStateMap, useItemState } from "@/hooks/use-item-state";
+import BoxResult from "@/components/common/data-state/box_result";
+
+enum StateKey {
+  updateRecipeProduct = "update-recipe-product",
+  updateInfoRecipt = "update-info-recipt",
+}
 
 export default function ModalProductRecipeEdit({
   isOpen,
@@ -34,9 +40,11 @@ export default function ModalProductRecipeEdit({
   currentRecipe: ProductRecipeVersion;
 }) {
   const [currentId, setCurrentId] = useState(currentRecipe.id);
-  const [itemStateMap, setItemStateMap] = useState<ItemStateMap<RequestState>>(
-    new Map(),
-  );
+  // const [itemStateMap, setItemStateMap] = useState<ItemStateMap<RequestState>>(
+  //   new Map(),
+  // );
+  const { setState, setValue, getState, hasState } =
+    useItemState<RequestState>();
   const { data: recipeItems, refetch } = useGetProductRecipeDetail(currentId);
   const upsertProductRecipeVersion = useUpsertProductRecipeVersion();
   const upsertRecipeItems = useUpsertProductRecipeItem();
@@ -52,7 +60,7 @@ export default function ModalProductRecipeEdit({
 
   const {
     formState: { isDirty, dirtyFields },
-    setValue,
+    setValue: formSetValue,
     handleSubmit,
   } = productRecipeItems;
 
@@ -61,7 +69,7 @@ export default function ModalProductRecipeEdit({
   }, [currentRecipe]);
 
   useEffect(() => {
-    setValue("recipe_items", recipeItems?.data || []);
+    formSetValue("recipe_items", recipeItems?.data || []);
   }, [recipeItems]);
 
   const onSubmit = async (data: ProductRecipeItemsValidationSchema) => {
@@ -71,83 +79,99 @@ export default function ModalProductRecipeEdit({
         current: data.recipe_items,
         dirtyFields: dirtyFields.recipe_items,
       });
-      if (diffComponentItems.upsert.length > 0) {
-        setItemStateMap((prev) => {
-          prev.set("upsert_data", {
-            isEditting: false,
-          });
-          return prev;
+      if (
+        diffComponentItems.upsert.length > 0 ||
+        diffComponentItems.deleted.length > 0
+      ) {
+        setState(StateKey.updateRecipeProduct, {
+          isEditting: true,
+          message: "Đang cập nhật công thức",
         });
 
-        try {
-          const res = await upsertRecipeItems.mutateAsync({
-            id: currentRecipe.id,
-            data: diffComponentItems.upsert,
-          });
+        if (diffComponentItems.upsert.length > 0) {
+          try {
+            const res = await upsertRecipeItems.mutateAsync({
+              id: currentRecipe.id,
+              data: diffComponentItems.upsert,
+            });
 
-          setItemStateMap((prev) => {
-            prev.set("upsert_data", {
-              isEditting: false,
-              isSuccess: res.success,
-              message: `Đã cập nhật thành công ${diffComponentItems.upsert.length} thành phần`,
-            });
-            return prev;
-          });
-        } catch (error) {
-          setItemStateMap((prev) => {
-            prev.set("upsert_data", {
-              isEditting: false,
-              isSuccess: false,
-              message: mapErrorToMessage(error),
-            });
-            return prev;
-          });
+            if (res.success) {
+              setState(StateKey.updateRecipeProduct, {
+                isSuccess: true,
+                message: `Đã cập nhật ${diffComponentItems.upsert.length} thành phần trong công thức`,
+              });
+            } else {
+              setState(StateKey.updateRecipeProduct, {
+                isSuccess: false,
+                isError: true,
+
+                message: `Không thể  ${diffComponentItems.upsert.length} thành phần trong công thức`,
+              });
+            }
+          } catch (error) {
+            {
+              setState(StateKey.updateRecipeProduct, {
+                isSuccess: false,
+                isError: true,
+
+                message: `Có lỗi xảy ra trong quá trình cập nhật. Thử lại sau`,
+              });
+            }
+          } finally {
+            setValue(StateKey.updateRecipeProduct, "isProgressing", false);
+          }
         }
-      }
-      if (diffComponentItems.deleted.length > 0) {
-        setItemStateMap((prev) => {
-          prev.set("delete_data", {
+        if (diffComponentItems.deleted.length > 0) {
+          setState(StateKey.updateRecipeProduct, {
             isEditting: true,
-            isSuccess: false,
+            message: "Đang tiến hành xoá thành phần trong công thức",
           });
-          return prev;
-        });
 
-        try {
-          const res = await deleteRecipeItems.mutateAsync(
-            diffComponentItems.deleted,
-          );
+          try {
+            const res = await deleteRecipeItems.mutateAsync(
+              diffComponentItems.deleted,
+            );
 
-          setItemStateMap((prev) => {
-            prev.set("delete_data", {
-              isEditting: true,
-              isSuccess: res.success,
-              message: `Đã xoá thành công ${diffComponentItems.deleted.length} thành phần`,
-            });
-            return prev;
-          });
-        } catch (error) {
-          setItemStateMap((prev) => {
-            prev.set("delete_data", {
-              isEditting: true,
-              isSuccess: false,
-              message: mapErrorToMessage(error),
-            });
-            return prev;
-          });
+            if (res.success) {
+              setState(StateKey.updateRecipeProduct, {
+                isSuccess: true,
+                message: `Xoá thành công ${diffComponentItems.deleted.length} thành phần trong công thức`,
+              });
+            } else {
+              setState(StateKey.updateRecipeProduct, {
+                isSuccess: false,
+                isError: true,
+
+                message: `Không thể xoá ${diffComponentItems.deleted.length} thành phần trong công thức`,
+              });
+            }
+          } catch (error) {
+            {
+              setState(StateKey.updateRecipeProduct, {
+                isSuccess: false,
+                isError: true,
+
+                message: `Có lỗi xảy ra trong quá trình xoá. Thử lại sau`,
+              });
+            }
+          } finally {
+            setValue(StateKey.updateRecipeProduct, "isProgressing", false);
+          }
         }
-      }
+      } else
+        setState(StateKey.updateRecipeProduct, {
+          isEditting: false,
+          isSuccess: false,
+        });
 
       await refetch();
     }
 
     if (dirtyFields.note) {
-      setItemStateMap((prev) => {
-        prev.set("note", {
-          isEditting: true,
-        });
-        return prev;
+      setState(StateKey.updateInfoRecipt, {
+        isProgressing: true,
       });
+
       try {
         const res = await upsertProductRecipeVersion.mutateAsync({
           id: currentRecipe.id,
@@ -156,24 +180,22 @@ export default function ModalProductRecipeEdit({
         });
 
         if (res.success) {
-          setItemStateMap((prev) => {
-            prev.set("note", {
-              isEditting: false,
-              isSuccess: true,
-              message: `Đã cập nhật ghi chú thành "${data.note}"`,
-            });
-            return prev;
+          setState(StateKey.updateInfoRecipt, {
+            isSuccess: true,
+            message: `Đã cập nhật ghi chú`,
+          });
+        } else {
+          setState(StateKey.updateInfoRecipt, {
+            isSuccess: false,
+            isError: true,
+            message: `Cập nhật thất bại ghi chú`,
           });
         }
       } catch (error) {
-        setItemStateMap((prev) => {
-          prev.set("note", {
-            isEditting: false,
-            isDeleting: false,
-            isSuccess: false,
-            message: mapErrorToMessage(error),
-          });
-          return prev;
+        setState(StateKey.updateInfoRecipt, {
+          isSuccess: false,
+          isError: true,
+          message: mapErrorToMessage(error),
         });
       }
     }
@@ -202,23 +224,15 @@ export default function ModalProductRecipeEdit({
               }}
             />
           </div>
-
-          {Array.from(itemStateMap.entries()).map(([key, value]) => {
-            return (
-              <p
-                key={key}
-                className="flex items-center text-danger italic text-sm"
-              >
-                {value.isSuccess ? (
-                  <CheckCircle2 fill="#16a34a" stroke="white" />
-                ) : (
-                  <X fill="#dc2626" />
-                )}
-
-                {value.message}
-              </p>
-            );
-          })}
+          {hasState(StateKey.updateRecipeProduct) && (
+            <BoxResult
+              title="Result"
+              state={getState(StateKey.updateRecipeProduct)!}
+            />
+          )}
+          {hasState(StateKey.updateInfoRecipt) && (
+            <BoxResult state={getState(StateKey.updateInfoRecipt)!} />
+          )}
 
           <Button
             type="submit"

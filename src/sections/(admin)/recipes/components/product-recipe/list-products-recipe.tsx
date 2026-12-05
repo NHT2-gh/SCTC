@@ -38,22 +38,27 @@ export default function ListProductRecipes({
   return (
     <div className="space-y-3 ">
       {recipes.map((recipe) => (
-        <div key={recipe.id} className="flex gap-5 p-2 rounded-lg bg-amber-50">
-          <Radio
-            id={recipe.id}
-            name="active-recipe"
-            value={recipe.id}
-            checked={recipe.is_active}
-            onChange={(value) => {
-              handleActivateRecipe(value, recipe.product_id);
-            }}
-          />
-          <div className="grow">
-            <p>Version: {recipe.version_number}</p>
-            <p>Note: {recipe.note}</p>
-            <p>Cost: {formatCurrency(recipe.cost)}</p>
+        <div
+          key={recipe.id}
+          className="flex flex-col sm:flex-row gap-5 p-2 rounded-lg bg-amber-50"
+        >
+          <div className="grow flex gap-4">
+            <Radio
+              id={recipe.id}
+              name="active-recipe"
+              value={recipe.id}
+              checked={recipe.is_active}
+              onChange={(value) => {
+                handleActivateRecipe(value, recipe.product_id);
+              }}
+            />
+            <div>
+              <p>Version: {recipe.version_number}</p>
+              <p>Note: {recipe.note}</p>
+              <p>Cost: {formatCurrency(recipe.cost)}</p>
+            </div>
           </div>
-          <div className="flex self-center gap-2 justify-end">
+          <div className="flex self-end md:self-center gap-2 justify-end">
             <Button onClick={() => onEditRecipe(recipe)}>Edit</Button>
             <Button variant="outline" onClick={() => onDeleteRecipe(recipe)}>
               Delete

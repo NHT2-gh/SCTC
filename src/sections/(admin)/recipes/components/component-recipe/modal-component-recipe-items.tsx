@@ -246,7 +246,10 @@ export default function ModalComponentRecipeItems({
           />
 
           {hasState(StateKey.updateComponent) && (
-            <BoxResult state={getState(StateKey.updateComponent)!} />
+            <BoxResult
+              title="Result"
+              state={getState(StateKey.updateComponent)!}
+            />
           )}
           {hasState(StateKey.updateInfoRecipt) && (
             <BoxResult state={getState(StateKey.updateInfoRecipt)!} />

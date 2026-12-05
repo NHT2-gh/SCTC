@@ -16,11 +16,11 @@ import { SearchBar } from "@/components/search-bar";
 import { formatCurrency } from "@/utils/format-data";
 import { ProductRecipeVersion } from "@/types/product";
 import { AddProductPageView } from "../../products/views";
+import { DataState } from "@/components/common/data-state";
 import ModalAlert from "@/components/modal/alerts/modal-alert";
 import { MainContainer } from "@/components/common/page-layout";
 import { ComponentCard } from "@/components/common/component-card";
 import { ListProductRecipes, ModalProductRecipeEdit } from "../components";
-import { DataState } from "@/components/common/data-state";
 
 export default function ComponentsRecipesPageView() {
   const [searchText, setSearchText] = useState<string>();

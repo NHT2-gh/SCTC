@@ -7,11 +7,11 @@ interface BoxResultProps {
   title?: string;
   state: RequestState;
 }
-export default function BoxResult({ title = "Result", state }: BoxResultProps) {
+export default function BoxResult({ title, state }: BoxResultProps) {
   if (state.isSuccess === undefined) return null;
   return (
-    <div className="bg-neutral-100 rounded-lg p-3">
-      <Label className="font-bold text-base">{title}</Label>
+    <div className="">
+      {title && <Label className="font-bold text-base">{title}</Label>}
 
       <p className="flex gap-2 items-center text-danger text-sm mt-3">
         {state.isSuccess ? (
