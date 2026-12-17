@@ -17,7 +17,9 @@ export default function AddComponentRecipeItemsForm({
 }: {
   componentId: string;
 }) {
-  const { data: ingredients } = useIngredients();
+  const { data: ingredients } = useIngredients({
+    orderBy: { columnName: "name", asc: true },
+  });
   const componentRecipeForm =
     useFormContext<ComponentRecipeItemsValidationSchema>();
 
@@ -60,6 +62,7 @@ export default function AddComponentRecipeItemsForm({
             type: "select",
             label: "Nguyên liệu",
             placeholder: "Chọn nguyên liệu",
+            isSearchable: true,
             options:
               ingredients?.data.map((item) => ({
                 label: `${item.name} ${item.notes ? `(${item.notes})` : ""}`,

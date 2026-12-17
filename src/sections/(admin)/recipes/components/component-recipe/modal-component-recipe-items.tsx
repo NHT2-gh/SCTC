@@ -13,6 +13,7 @@ import ComponentRecipeItemsList from "./component-recipe-items-list";
 import { Button } from "@/components/ui/button";
 import { diffArray } from "@/utils/diff-array";
 import {
+  useDeleteComponent,
   useDeleteComponentRecipeItems,
   useUpsertComponentRecipeItems,
 } from "@/hooks/queries/use-component";
@@ -24,6 +25,7 @@ import { useUrlState } from "@/hooks/use-url-state";
 import { useItemState } from "@/hooks/use-item-state";
 import { RequestState } from "@/types/common";
 import BoxResult from "@/components/common/data-state/box_result";
+import { showToast } from "@/lib/toast";
 
 interface ModalComponentRecipeItemsProps {
   component: Component;
@@ -47,7 +49,9 @@ export default function ModalComponentRecipeItems({
     useItemState<RequestState>();
   const upsertRecipeItems = useUpsertComponentRecipeItems();
   const deleteRecipeItems = useDeleteComponentRecipeItems();
-  const [_, setViewComponentRecipe] = useUrlState<string>("component_id ");
+  const deleteComponent = useDeleteComponent();
+  const [viewComponentRecipe, setViewComponentRecipe] =
+    useUrlState<string>("component_id ");
 
   const componentRecipeItems = useForm<ComponentRecipeItemsValidationSchema>({
     resolver: zodResolver(componentRecipeItemsValidationSchema),
@@ -63,16 +67,6 @@ export default function ModalComponentRecipeItems({
     formState: { isDirty, dirtyFields },
     handleSubmit,
   } = componentRecipeItems;
-
-  useEffect(() => {
-    if (items.length > 0) {
-      componentRecipeItems.reset({
-        name: component.name,
-        recipe_items: items,
-        yield_quantity: component.yield_quantity,
-      });
-    }
-  }, [items]);
 
   const onSubmit = async (data: ComponentRecipeItemsValidationSchema) => {
     if (dirtyFields.recipe_items) {
@@ -141,7 +135,6 @@ export default function ModalComponentRecipeItems({
               setState(StateKey.updateComponent, {
                 isSuccess: false,
                 isError: true,
-
                 message: `Không thể xoá ${diffComponentItems.deleted.length} thành phần trong công thức`,
               });
             }
@@ -202,6 +195,23 @@ export default function ModalComponentRecipeItems({
     }
   };
 
+  const handleDeleteComponent = async (componentId: string) => {
+    if (!componentId) return;
+    try {
+      const result = await deleteComponent.mutateAsync({ componentId });
+
+      if (result.success) {
+        showToast.success({ title: "Xoá thành công" });
+        setViewComponentRecipe(undefined);
+      }
+    } catch {
+      showToast.error({ title: "Xoá thất bại" });
+    }
+  };
+
+  useEffect(() => {
+    if (!viewComponentRecipe) onClose();
+  }, [viewComponentRecipe]);
   return (
     <Modal
       isOpen={isOpen}
@@ -254,14 +264,19 @@ export default function ModalComponentRecipeItems({
           {hasState(StateKey.updateInfoRecipt) && (
             <BoxResult state={getState(StateKey.updateInfoRecipt)!} />
           )}
-
-          <Button
-            type="submit"
-            disabled={!isDirty}
-            className="mt-4 ml-auto block"
-          >
-            Lưu thay đổi
-          </Button>
+          <div className="flex w-full items-center justify-between md:justify-end gap-2">
+            <Button
+              onClick={() => handleDeleteComponent(component.id)}
+              type="button"
+              variant="outline"
+              className="mt-4 block"
+            >
+              Delete Component
+            </Button>
+            <Button type="submit" disabled={!isDirty} className="mt-4 block">
+              Submit
+            </Button>
+          </div>
         </Form>
 
         <div className="rounded-xl space-y-4 mt-6 border border-gray-100 bg-gray-50 p-4 dark:border-gray-800 dark:bg-gray-900">

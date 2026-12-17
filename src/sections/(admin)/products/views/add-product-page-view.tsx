@@ -35,6 +35,7 @@ export default function AddProductPageView() {
       selling_price: 0,
       is_active: false,
       image_url: null,
+      is_only_allow_dinein: false,
     },
   });
 
@@ -111,6 +112,7 @@ export default function AddProductPageView() {
       >
         <FormField
           form={addForm}
+          className="col-span-2 md:col-span-1"
           field={{
             name: "name",
             type: "text",
@@ -128,8 +130,8 @@ export default function AddProductPageView() {
             label: "Loại sản phẩm",
             required: true,
             options: Object.entries(ProductType).map(([key, value]) => ({
-              value: value,
-              label: key,
+              value: key,
+              label: value,
             })),
           }}
         />
@@ -162,6 +164,15 @@ export default function AddProductPageView() {
             name: "is_active",
             type: "switch",
             label: "Publish",
+          }}
+        />
+
+        <FormField
+          form={addForm}
+          field={{
+            name: "is_only_allow_dinein",
+            type: "switch",
+            label: "Chỉ cho phép dùng tại quán",
           }}
         />
       </Form>

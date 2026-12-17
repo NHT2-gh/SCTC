@@ -6,6 +6,7 @@ import {
   useUpsertProductRecipeVersion,
   useGetAllProduct,
   useGetProductRecipe,
+  useDeleteProductRecipeVersion,
 } from "@/hooks/queries/use-product";
 import { showToast } from "@/lib/toast";
 import { RefreshCw } from "lucide-react";
@@ -22,7 +23,7 @@ import { MainContainer } from "@/components/common/page-layout";
 import { ComponentCard } from "@/components/common/component-card";
 import { ListProductRecipes, ModalProductRecipeEdit } from "../components";
 
-export default function ComponentsRecipesPageView() {
+export default function ProductRecipesPageView() {
   const [searchText, setSearchText] = useState<string>();
   const [productSelected, setProductSelected] = useState<string | null>(null);
   const [idRecipeEdit, setIdRecipeEdit] = useState<ProductRecipeVersion | null>(
@@ -31,6 +32,7 @@ export default function ComponentsRecipesPageView() {
   const modalEditRecipe = useModal();
   const modalAlertCreateRecipe = useModal();
   const upsertProductRecipeVersion = useUpsertProductRecipeVersion();
+  const deleteProductRecipeVersion = useDeleteProductRecipeVersion();
   const {
     data: products,
     isError,
@@ -64,6 +66,18 @@ export default function ComponentsRecipesPageView() {
         showToast.success({ title: "Thêm công thức thành công" });
       }
     } catch (error) {}
+  };
+
+  const handleDeleteRecipe = async (recipe_version_id: string) => {
+    try {
+      const result =
+        await deleteProductRecipeVersion.mutateAsync(recipe_version_id);
+      if (result.success) {
+        showToast.success({ title: "Xóa công thức thành công" });
+      }
+    } catch (error) {
+      showToast.error({ title: "Xóa công thức thất bại" });
+    }
   };
 
   useEffect(() => {
@@ -136,7 +150,9 @@ export default function ComponentsRecipesPageView() {
           {recipes?.data.length > 0 ? (
             <ListProductRecipes
               recipes={recipes.data}
-              onDeleteRecipe={(id) => {}}
+              onDeleteRecipe={(id) => {
+                handleDeleteRecipe(id);
+              }}
               onEditRecipe={(recipe) => {
                 setIdRecipeEdit(recipe);
                 modalEditRecipe.openModal();

@@ -8,9 +8,9 @@ import { formatCurrency } from "@/utils/format-data";
 import { useGetAllProduct } from "@/hooks/queries/use-product";
 
 interface DrinksSearchBoxProps {
-  onSelectedItems: (drinkIds: string[]) => void;
+  onSelectedItems?: (drinkIds: string[]) => void;
   itemsIds?: string[];
-  onChange: (ids: string[]) => void;
+  onChange?: (ids: string[]) => void;
 }
 export default function DrinksSearchBox({
   onSelectedItems,
@@ -31,7 +31,7 @@ export default function DrinksSearchBox({
 
   useEffect(() => {
     if (drinks && !isLoading && drinks?.data?.length > 0) {
-      onChange(drinks?.data.map((item) => item.id));
+      onChange?.(drinks?.data.map((item) => item.id));
     }
   }, [drinks]);
 
@@ -69,17 +69,20 @@ export default function DrinksSearchBox({
                 key={drink.id}
                 className="border-b last:border-none space-y-1 p-2 border-neutral-100 flex items-center gap-4"
               >
-                <Checkbox
-                  id={drink.id}
-                  checked={selectedDrinks.includes(drink.id)}
-                  onChange={() => {
-                    setSelectedDrinks((prev) =>
-                      prev.includes(drink.id)
-                        ? prev.filter((id) => id !== drink.id)
-                        : [...prev, drink.id],
-                    );
-                  }}
-                />
+                {onSelectedItems && (
+                  <Checkbox
+                    id={drink.id}
+                    checked={selectedDrinks.includes(drink.id)}
+                    onChange={() => {
+                      setSelectedDrinks((prev) =>
+                        prev.includes(drink.id)
+                          ? prev.filter((id) => id !== drink.id)
+                          : [...prev, drink.id],
+                      );
+                    }}
+                  />
+                )}
+
                 <label
                   htmlFor={drink.id}
                   className="w-full text-sm text-neutral-600 hover:text-neutral-900"
@@ -108,7 +111,7 @@ export default function DrinksSearchBox({
           size="sm"
           disabled={selectedDrinks.length === 0}
           onClick={() => {
-            onSelectedItems(selectedDrinks);
+            onSelectedItems?.(selectedDrinks);
             setSelectedDrinks([]);
             setSearchDrink(null);
           }}

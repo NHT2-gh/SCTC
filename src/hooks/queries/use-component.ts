@@ -27,10 +27,16 @@ export function useDeleteComponentRecipeItems() {
 }
 
 export function useUpsertComponentRecipeItems() {
+  const queryClient = useQueryClient();
+
   return useMutation({
     mutationKey: mutationKeys.componentRecipe.upsert,
     mutationFn: (payload: { recipe_items: ComponentRecipeItem[] }) =>
       componentService.upsertComponentRecipeItems(payload.recipe_items),
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: queryKeys.component.getAll() });
+    },
   });
 }
 
@@ -44,6 +50,21 @@ export function useAddComponent() {
     onSuccess: (_, payload) => {
       queryClient.invalidateQueries({
         queryKey: queryKeys.component.getAll(),
+      });
+    },
+  });
+}
+
+export function useDeleteComponent() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: mutationKeys.componentRecipe.delete,
+    mutationFn: (payload: { componentId: string; searchName?: string }) =>
+      componentService.deleteComponent(payload.componentId),
+
+    onSuccess: (_, payload) => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.component.getAll(payload.searchName),
       });
     },
   });

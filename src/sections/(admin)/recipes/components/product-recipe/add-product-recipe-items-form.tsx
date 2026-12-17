@@ -22,7 +22,9 @@ interface AddProductRecipeItemsFormProps {
 export default function AddProductRecipeItemsForm({
   productRecipeVersionId,
 }: AddProductRecipeItemsFormProps) {
-  const { data: ingredients } = useIngredients();
+  const { data: ingredients } = useIngredients({
+    orderBy: { columnName: "name", asc: true },
+  });
   const { data: components } = useComponents();
 
   const productRecipeForm =
@@ -42,7 +44,7 @@ export default function AddProductRecipeItemsForm({
     },
   });
 
-  const { handleSubmit, reset, setValue } = addProductRecipeItemForm;
+  const { handleSubmit, reset } = addProductRecipeItemForm;
 
   const onSubmit = (data: ProductRecipeItemValidationSchema) => {
     append({
@@ -68,26 +70,23 @@ export default function AddProductRecipeItemsForm({
       })}
       className="md:!grid-cols-4"
     >
-      <FormField
-        form={addProductRecipeItemForm}
-        field={{
-          name: "ingredient_id",
-          type: "select",
-          label: "Ingredient",
-          placeholder: "Select ingredient",
-          options: [
-            {
-              label: "None",
-              value: "",
-            },
-          ].concat(
-            ingredients?.data.map((item) => ({
-              label: `${item.name} ${item.notes ? `(${item.notes})` : ""}`,
-              value: item.id,
-            })) || [],
-          ),
-        }}
-      />
+      {ingredients && ingredients.data && ingredients?.data.length > 0 && (
+        <FormField
+          form={addProductRecipeItemForm}
+          field={{
+            name: "ingredient_id",
+            type: "select",
+            label: "Ingredient",
+            isSearchable: true,
+            placeholder: "Select ingredient",
+            options:
+              ingredients?.data.map((item) => ({
+                label: `${item.name} ${item.notes ? `(${item.notes})` : ""}`,
+                value: item.id,
+              })) || [],
+          }}
+        />
+      )}
 
       {components && components.data && components?.data.length > 0 && (
         <FormField
@@ -96,18 +95,13 @@ export default function AddProductRecipeItemsForm({
             name: "component_id",
             type: "select",
             label: "Component",
+            isSearchable: true,
             placeholder: "Select component",
-            options: [
-              {
-                label: "None",
-                value: "",
-              },
-            ].concat(
+            options:
               components?.data.map((item) => ({
                 label: `${item.name} ${item.description ? `(${item.description})` : ""}`,
                 value: item.id,
               })) || [],
-            ),
           }}
         />
       )}

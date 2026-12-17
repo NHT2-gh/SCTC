@@ -2,6 +2,7 @@
 import React from "react";
 import CustomLink from "@/components/ui/links/Link";
 import { useRouter } from "next/navigation";
+import { ChevronLeft } from "lucide-react";
 
 interface BreadcrumbProps {
   pageTitle: string;
@@ -11,16 +12,25 @@ interface BreadcrumbProps {
 const Breadcrumb: React.FC<BreadcrumbProps> = ({ pageTitle, links }) => {
   const route = useRouter();
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+    <div className="flex flex-wrap items-center gap-3 mb-4">
+      {links && (
+        <button
+          onClick={() => route.back()}
+          className="size-10 flex items-center justify-center hover:bg-neutral-100 rounded-full"
+        >
+          <ChevronLeft className="text-neutral-700" />
+        </button>
+      )}
+
       <h2
-        className="text-xl font-semibold text-gray-800 dark:text-white/90"
+        className="text-xl grow font-semibold text-gray-800 dark:text-white/90"
         x-text="pageName"
       >
         {pageTitle}
       </h2>
 
       {links && (
-        <nav>
+        <nav className="justify-self-end">
           <ol className="flex items-center gap-1.5">
             <li className="inline-flex items-center gap-1.5 text-sm">
               <CustomLink className="" href="/" variant="colored" color="info">

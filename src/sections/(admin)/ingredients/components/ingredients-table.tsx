@@ -2,6 +2,7 @@
 import React, { useMemo, useRef, useState } from "react";
 import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import {
+  useDeleteIngredient,
   useEditIngredient,
   useIngredients,
 } from "@/hooks/queries/use-ingredient";
@@ -21,14 +22,14 @@ import {
   MapTextIngredientCategoryType,
   UnitType,
 } from "@/types/ingredient";
-import { Edit2Icon } from "lucide-react";
+import { Edit2Icon, Save, Trash } from "lucide-react";
 import { FormField } from "@/components/form";
 import Form from "@/components/form/Form";
 import { showToast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 
 const columns: ColumnDef[] = [
-  { key: "code", title: "Mã" },
+  { key: "code", title: "Mã", isHiddenOnMobile: true },
   { key: "categoryName", title: "Danh mục" },
   { key: "name", title: "Tên" },
   { key: "purchase_quantity", title: "SL mua" },
@@ -45,12 +46,11 @@ export default function IngredientsTable() {
     data: ingredientsData,
     isLoading: isLoadingIngredients,
     isError: isErrorIngredient,
-    refetch,
-    error,
   } = useIngredients({ searchText: searchText });
   const searchInputRef = useRef<HTMLInputElement>(null);
   const [editIngredientIndex, setEditIngredientIndex] = useState<number>();
   const updateIngredient = useEditIngredient();
+  const deleteIngredient = useDeleteIngredient();
   const editIngredient = useMemo(() => {
     if (typeof editIngredientIndex === "number")
       return ingredientsData?.data[editIngredientIndex];
@@ -60,7 +60,6 @@ export default function IngredientsTable() {
   const editForm = useForm<IngredientValidationSchema>({
     resolver: zodResolver(ingredientValidationSchema),
     defaultValues: {
-      id: editIngredient?.id || "",
       name: editIngredient?.name || "",
       category_code:
         (editIngredient?.category_code as IngredientCategoryType) ||
@@ -70,6 +69,7 @@ export default function IngredientsTable() {
       unit: editIngredient?.unit || UnitType.gram,
       purchase_quantity: editIngredient?.purchase_quantity || 0,
       notes: editIngredient?.notes || "",
+      cost_per_unit: editIngredient?.cost_per_unit || 0,
     },
   });
 
@@ -84,7 +84,23 @@ export default function IngredientsTable() {
           description: "Đã cập nhật thông tin nguyên liệu",
         });
         setEditIngredientIndex(undefined);
-        refetch();
+      }
+    } catch (error) {
+      showToast.error({
+        title: "Lỗi hệ thống",
+        description: "Vui lòng thử lại",
+      });
+    }
+  };
+
+  const handleDeleteIngredient = async (id: string) => {
+    try {
+      const result = await deleteIngredient.mutateAsync(id);
+      if (result.success) {
+        showToast.success({
+          title: "Xóa nguyên liệu thành công",
+          description: "Đã xóa nguyên liệu",
+        });
       }
     } catch (error) {
       showToast.error({
@@ -120,11 +136,11 @@ export default function IngredientsTable() {
               <TableRow
                 key={ingredient.id}
                 className={cn(
-                  "[&_td]:min-w-[120px] ",
+                  "[&_td]:min-w-[80px]",
                   index === editIngredientIndex ? "bg-blue-50" : "",
                 )}
               >
-                <TableCell>
+                <TableCell className="!min-w-[100px]">
                   {index === editIngredientIndex ? (
                     <FormField
                       field={{
@@ -138,7 +154,7 @@ export default function IngredientsTable() {
                     ingredient.code
                   )}
                 </TableCell>
-                <TableCell>
+                <TableCell className="!min-w-[120px]">
                   {index === editIngredientIndex ? (
                     <FormField
                       field={{
@@ -148,7 +164,7 @@ export default function IngredientsTable() {
                         options: Object.values(IngredientCategoryType).map(
                           (category) => ({
                             value: category,
-                            label: MapTextIngredientCategoryType[category],
+                            label: category,
                           }),
                         ),
                       }}
@@ -158,7 +174,7 @@ export default function IngredientsTable() {
                     ingredient.category_code
                   )}
                 </TableCell>
-                <TableCell>
+                <TableCell className="!min-w-[120px]">
                   {index === editIngredientIndex ? (
                     <FormField
                       field={{
@@ -186,7 +202,7 @@ export default function IngredientsTable() {
                     ingredient.purchase_quantity
                   )}
                 </TableCell>
-                <TableCell>
+                <TableCell className="!min-w-[120px]">
                   {index === editIngredientIndex ? (
                     <FormField
                       field={{
@@ -228,7 +244,7 @@ export default function IngredientsTable() {
                     formatCurrency(ingredient.cost_per_unit)
                   )}
                 </TableCell>
-                <TableCell>
+                <TableCell className="min-w-[140px]">
                   {index === editIngredientIndex ? (
                     <FormField
                       field={{
@@ -243,13 +259,13 @@ export default function IngredientsTable() {
                   )}
                 </TableCell>
 
-                <TableCell>
+                <TableCell className="flex gap-2">
                   {index === editIngredientIndex ? (
                     <Button
                       onClick={handleSubmit(onSubmit)}
-                      className="w-full h-fit"
+                      className="w-fit h-fit"
                     >
-                      Cập nhật
+                      <Save size={16} />
                     </Button>
                   ) : (
                     <Button
@@ -270,12 +286,17 @@ export default function IngredientsTable() {
                         );
                         setValue("unit", ingredient.unit);
                         setValue("notes", ingredient.notes);
+                        setValue("cost_per_unit", ingredient.cost_per_unit);
                         setEditIngredientIndex(index);
                       }}
                     >
                       <Edit2Icon className="size-4" />
                     </Button>
                   )}
+
+                  <Button onClick={() => handleDeleteIngredient(ingredient.id)}>
+                    <Trash size={16} />
+                  </Button>
                 </TableCell>
               </TableRow>
             ))}

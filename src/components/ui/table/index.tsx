@@ -83,7 +83,10 @@ const TableHeader: React.FC<TableHeaderProps> = ({ children, className }) => {
 const TableBody: React.FC<TableBodyProps> = ({ children, className }) => {
   return (
     <tbody
-      className={cn("max-h-full overflow-y-scroll scrollbar-hidden", className)}
+      className={cn(
+        "max-h-full overflow-y-scroll scrollbar-hidden [&_tr_td]:px-2 md:[&_tr_td]:px-3 [&_tr_td_.input-container]:px-2! md:[&_tr_td_.input-container]:px-4!",
+        className,
+      )}
     >
       {children}
     </tbody>

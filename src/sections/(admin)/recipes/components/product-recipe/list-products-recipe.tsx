@@ -10,7 +10,7 @@ import React from "react";
 interface ListProductRecipesProps {
   recipes: ProductRecipeVersion[];
   onEditRecipe: (recipe: ProductRecipeVersion) => void;
-  onDeleteRecipe: (recipe: ProductRecipeVersion) => void;
+  onDeleteRecipe: (id: string) => void;
 }
 
 export default function ListProductRecipes({
@@ -60,7 +60,7 @@ export default function ListProductRecipes({
           </div>
           <div className="flex self-end md:self-center gap-2 justify-end">
             <Button onClick={() => onEditRecipe(recipe)}>Edit</Button>
-            <Button variant="outline" onClick={() => onDeleteRecipe(recipe)}>
+            <Button variant="outline" onClick={() => onDeleteRecipe(recipe.id)}>
               Delete
             </Button>
           </div>

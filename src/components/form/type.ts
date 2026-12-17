@@ -93,6 +93,7 @@ export interface SelectFieldConfig extends BaseFieldConfig {
   type: "select" | "multiselect" | "radio";
   options: FieldOption[];
   defaultValue?: string;
+  isSearchable?: boolean;
   handleOnChange?: (value: string) => void;
 }
 

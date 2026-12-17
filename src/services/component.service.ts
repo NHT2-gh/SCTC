@@ -19,7 +19,7 @@ class ComponentService {
   ): Promise<ResponseStandard<Component[]>> {
     const query = supabase.from(this.tableName).select(`*`);
 
-    if (searchName) {
+    if (searchName && searchName !== "/all") {
       query.ilike("name", `%${searchName}%`);
     }
 
@@ -140,6 +140,26 @@ class ComponentService {
       .eq("id", componentId);
 
     if (error) handlePostgresError(error);
+
+    return {
+      success: true,
+    };
+  }
+
+  async deleteComponent(componentId: string): Promise<MutationResult> {
+    if (!componentId) {
+      return {
+        success: false,
+        message: ErrorCode["INVALID_INPUT"],
+      };
+    }
+
+    const { error: deleteComponentError } = await supabase
+      .from(this.tableName)
+      .delete()
+      .eq("id", componentId);
+
+    if (deleteComponentError) handlePostgresError(deleteComponentError);
 
     return {
       success: true,

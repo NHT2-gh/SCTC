@@ -12,29 +12,27 @@ export default function ComponentRecipeItemsList() {
     useFormContext<ComponentRecipeItemsValidationSchema>();
   const { data: ingredients, isLoading: isLoadingIngredient } =
     useIngredients();
-  const { remove } = useFieldArray({
+  const { remove, fields } = useFieldArray({
     control: componentRecipeForm.control,
     name: "recipe_items",
   });
-
-  const componentItems = componentRecipeForm.watch("recipe_items");
 
   const yieldQuantity = useWatch({
     control: componentRecipeForm.control,
     name: "yield_quantity",
   });
+
   const {
     formState: { isLoading },
     setValue,
-    getValues,
   } = componentRecipeForm;
   return (
     <div className="space-y-2">
       <DataState
         isLoading={isLoading || isLoadingIngredient}
-        isEmpty={componentItems.length === 0}
+        isEmpty={fields.length === 0}
       />
-      {componentItems.map((field, index) => (
+      {fields.map((field, index) => (
         <div
           key={field.id ? field.id : index}
           className="flex gap-4 items-center"
@@ -68,7 +66,7 @@ export default function ComponentRecipeItemsList() {
             onClick={() => {
               setValue(
                 "yield_quantity",
-                yieldQuantity - componentItems[index].quantity,
+                yieldQuantity - fields[index].quantity,
               );
               remove(index);
             }}

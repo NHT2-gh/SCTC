@@ -19,6 +19,17 @@ export enum OptionType {
   variant = "variant",
   other = "other",
 }
+export enum MenuItemStatus {
+  available = "available",
+  out_of_stock = "out_of_stock",
+  sold_out = "sold_out",
+}
+
+export const MenuItemStatusMapText: Record<MenuItemStatus, string> = {
+  [MenuItemStatus.available]: "Còn bán",
+  [MenuItemStatus.out_of_stock]: "Tạm hết hàng",
+  [MenuItemStatus.sold_out]: "Không bán nữa",
+};
 
 export const OptionTypeMapText: Record<OptionType, string> = {
   [OptionType.topping]: "Topping",
@@ -48,6 +59,7 @@ export interface MenuItem {
   menu_id: string;
   product: Product;
   is_active: boolean;
+  status: MenuItemStatus;
 }
 
 export interface MenuLayoutItem {
@@ -79,4 +91,9 @@ export interface ItemOptionDetail {
   menu_items_options: MenuItemOption;
   menu_items: MenuItem;
   limit: number | null;
+}
+
+export interface GroupedProductMenu {
+  product: Product;
+  menu: Menu[];
 }

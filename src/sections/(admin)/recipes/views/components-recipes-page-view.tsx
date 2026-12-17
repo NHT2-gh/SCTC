@@ -64,7 +64,7 @@ export default function ComponentsRecipesPageView() {
           className="max-w-full"
         />
         {componentsData?.data && searchText && (
-          <div className="border absolute bg-white z-[10] top-32 left-6 right-6 max-h-[50vh] overflow-y-scroll rounded-lg mt-3 h-fit">
+          <div className="border absolute bg-white z-[10] right-4 left-4 top-28 md:top-32 md:left-6 md:right-6 max-h-[50vh] overflow-y-scroll rounded-lg mt-3 h-fit">
             <DataState isLoading={isLoading} isError={isError} />
             {componentsData?.data &&
               componentsData?.data.length > 0 &&

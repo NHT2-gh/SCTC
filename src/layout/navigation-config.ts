@@ -57,13 +57,13 @@ const NavItems: NavItem[] = [
     ],
     role: ["admin"],
   },
-  // {
-  //   icon: "coffee",
-  //   name: "Product",
-  //   path: APP_ROUTES.ADMIN.PRODUCTS.ADD(),
-  //   role: ["admin"],
-  //   subItems: [{ name: "Add Product", path: APP_ROUTES.ADMIN.PRODUCTS.ADD() }],
-  // },
+  {
+    icon: "coffee",
+    name: "Product",
+    path: APP_ROUTES.ADMIN.PRODUCTS.ADD(),
+    role: ["admin"],
+    subItems: [{ name: "Products", path: APP_ROUTES.ADMIN.PRODUCTS.BASE }],
+  },
   {
     icon: "customers",
     name: "Customers",

@@ -35,6 +35,30 @@ class ProductService {
     };
   }
 
+  async updateProductInfo(
+    id: string,
+    data: Partial<Omit<ProductInfoValidation, "id">>,
+  ): Promise<MutationResult> {
+    const query = supabase
+      .from(this.tableName)
+      .update({
+        name: data.name,
+        selling_price: data.selling_price,
+        description: data.description,
+        image_url: data.image_url,
+        is_active: data.is_active,
+        product_type: data.product_type,
+      })
+      .eq("id", id);
+
+    const { error } = await query;
+
+    if (error) handlePostgresError(error);
+    return {
+      success: true,
+    };
+  }
+
   async addProduct(data: ProductInfoValidation): Promise<MutationResult> {
     const query = supabase.from(this.tableName).insert(data);
 
@@ -82,6 +106,23 @@ class ProductService {
     return {
       success: true,
       message: "Add product recipe version successfully",
+    };
+  }
+
+  async deleteProductRecipeVersion(
+    recipe_version_id: string,
+  ): Promise<MutationResult> {
+    const query = supabase
+      .from(this.productRecipesTableName)
+      .delete()
+      .eq("id", recipe_version_id);
+
+    const { error } = await query;
+
+    if (error) handlePostgresError(error);
+    return {
+      success: true,
+      message: "Delete product recipe version successfully",
     };
   }
 
@@ -151,6 +192,18 @@ class ProductService {
     return {
       success: true,
       message: "Calculate product cost successfully",
+    };
+  }
+
+  async deleteProduct(id: string): Promise<MutationResult> {
+    const query = supabase.from(this.tableName).delete().eq("id", id);
+
+    const { error } = await query;
+
+    if (error) handlePostgresError(error);
+    return {
+      success: true,
+      message: "Delete product successfully",
     };
   }
 

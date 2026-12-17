@@ -18,7 +18,7 @@ export const productInfoValidation = z.object({
   selling_price: z.number(),
   description: z.string().nullable().optional(),
   cost: z.number().optional(),
-  product_type: z.enum(ProductType).optional(),
+  product_type: z.enum(ProductType),
   image_url: z.array(z.string()).nullable().optional(),
   is_active: z.boolean().optional(),
   is_only_allow_dinein: z.boolean().optional(),

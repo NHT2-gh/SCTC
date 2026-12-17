@@ -32,9 +32,11 @@ class IngredientService {
       );
     }
 
-    const { data, error } = await query.order("category_code", {
-      ascending: true,
-    });
+    if (params?.orderBy) {
+      query.order(params.orderBy.columnName, { ascending: params.orderBy.asc });
+    }
+
+    const { data, error } = await query;
     if (error) handlePostgresError(error);
 
     return {
@@ -94,6 +96,21 @@ class IngredientService {
     return {
       success: true,
       message: "Sửa nguyên liệu thành công",
+    };
+  }
+
+  async deleteIngredient(id: string): Promise<MutationResult> {
+    const query = supabase.from(this.tableName).delete().eq("id", id);
+
+    const { data: result, error } = await query;
+
+    if (error) {
+      handlePostgresError(error);
+    }
+
+    return {
+      success: true,
+      message: "Xóa nguyên liệu thành công",
     };
   }
 }

@@ -1,5 +1,5 @@
 {
-  "name": "alpha-home",
+  "name": "sangcatoicon",
   "version": "1.0.0",
   "private": true,
   "scripts": {
@@ -25,7 +25,6 @@
     "@tailwindcss/postcss": "^4.1.11",
     "@tanstack/react-query": "^5.90.21",
     "@tanstack/react-query-devtools": "^5.91.3",
-    "alpha-home": "link:",
     "apexcharts": "^4.3.0",
     "autoprefixer": "^10.4.20",
     "axios": "^1.11.0",

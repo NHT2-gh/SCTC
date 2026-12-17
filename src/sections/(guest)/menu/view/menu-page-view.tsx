@@ -4,7 +4,7 @@ import React, { useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { MenuLayoutItem } from "@/types/menu";
+import { MenuItemStatus, MenuLayoutItem } from "@/types/menu";
 import { APP_ROUTES } from "@/config/app-routes";
 import { MenuItemCard } from "@/components/menu";
 import { useUrlState } from "@/hooks/use-url-state";
@@ -64,7 +64,7 @@ export default function MenuPageView({ menuLayout }: MenuPageViewProps) {
                     "w-full overflow-hidden z-1 rounded-xl flex flex-col items-center hover:opacity-80",
                     {
                       "pointer-events-none opacity-30":
-                        !item.menu_item.product.is_active,
+                        item.menu_item.status !== MenuItemStatus.available,
                     },
                   )}
                   style={{

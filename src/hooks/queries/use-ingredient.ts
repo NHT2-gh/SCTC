@@ -43,3 +43,17 @@ export function useEditIngredient() {
     },
   });
 }
+
+export function useDeleteIngredient() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationKey: mutationKeys.ingredient.delete,
+    mutationFn: (id: string) => ingredientService.deleteIngredient(id),
+
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.ingredient.getAll(),
+      });
+    },
+  });
+}

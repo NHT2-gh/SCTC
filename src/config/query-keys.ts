@@ -31,6 +31,11 @@ export const queryKeys = {
   },
   product: {
     getAll: (params?: GetParams<Product>) => ["products", params],
+    getMenuByProductIds: (productIds: string[]) => [
+      "product",
+      "menu-items",
+      productIds,
+    ],
     detail: {
       getProductInfo: (id: string) => ["product-detail"],
       getProductOptions: (menuItemId: string) => [

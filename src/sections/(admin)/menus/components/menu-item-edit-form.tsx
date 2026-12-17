@@ -13,7 +13,6 @@ import { Table, TableBody, TableCell, TableRow } from "@/components/ui/table";
 import {
   useAllOption,
   useDeleteMenuItemOption,
-  useUpdateProductInfo,
   useUpsertProductOption,
 } from "@/hooks/queries/use-menu";
 import { mapErrorToMessage } from "@/lib/error/app-error";
@@ -34,7 +33,10 @@ import { v4 } from "uuid";
 import { AddProductOptionForm } from ".";
 import { Edit2Icon, RefreshCcw, Trash2 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
-import { useGetProductOptions } from "@/hooks/queries/use-product";
+import {
+  useGetProductOptions,
+  useUpdateProductInfo,
+} from "@/hooks/queries/use-product";
 import { OptionType, OptionTypeMapText } from "@/types/menu";
 
 export default function MenuItemEditForm({ data }: { data: ProductDetail }) {
@@ -58,7 +60,7 @@ export default function MenuItemEditForm({ data }: { data: ProductDetail }) {
   });
   const [edittingOption, setEdittingOption] =
     useState<ProductOptionValidation | null>(null);
-  const updateInfo = useUpdateProductInfo(data.info.menu_id);
+  const updateProductInfo = useUpdateProductInfo(data.info.product.id!);
   const upsertProductOptions = useUpsertProductOption();
   const deleteProductOptions = useDeleteMenuItemOption();
 
@@ -196,7 +198,7 @@ export default function MenuItemEditForm({ data }: { data: ProductDetail }) {
   //Submit form
   const onSubmit = async (formData: MenuItemEditValidation) => {
     try {
-      const reult = await updateInfo.mutateAsync(formData.info);
+      const reult = await updateProductInfo.mutateAsync(formData.info);
 
       if (reult.success) {
         showToast.success({ title: "Update info success" });

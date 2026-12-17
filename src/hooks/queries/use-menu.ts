@@ -2,13 +2,14 @@
 import { mutationKeys } from "@/config/mutation-keys";
 import { queryKeys } from "@/config/query-keys";
 import {
+  MenuItemEditValidation,
   MenuLayoutItemEditValidation,
   ProductInfoValidation,
   ProductOptionValidation,
 } from "@/schemas/validation/menu.validation";
 import { menuService } from "@/services/menu.service";
 import { GetParams } from "@/types/common";
-import { Menu, MenuItemOption } from "@/types/menu";
+import { Menu, MenuItem, MenuItemOption } from "@/types/menu";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export function useGetMenus(params?: GetParams<Menu>) {
@@ -22,6 +23,24 @@ export function useGetMenuDetail(id: string) {
   return useQuery({
     queryKey: queryKeys.menu.detail(id),
     queryFn: () => menuService.getMenuDetail(id),
+  });
+}
+
+export function useUpdateMenuItem(menuId: string) {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationKey: mutationKeys.menuItems.update,
+    mutationFn: (payload: {
+      id: string;
+      data: Partial<Pick<MenuItem, "status">>;
+    }) => menuService.updateMenuItem(payload.id, payload.data),
+
+    onSuccess: (_, variables) => {
+      queryClient.invalidateQueries({
+        queryKey: queryKeys.menu.detail(variables.id),
+      });
+    },
   });
 }
 
@@ -132,22 +151,6 @@ export function useDeleteMenuItemOption() {
 
       queryClient.invalidateQueries({
         queryKey: mutationKeys.menuItems.updateLayout,
-      });
-    },
-  });
-}
-
-export function useUpdateProductInfo(menuId: string) {
-  const queryClient = useQueryClient();
-
-  return useMutation({
-    mutationKey: mutationKeys.product.update,
-    mutationFn: (payload: Partial<ProductInfoValidation>) =>
-      menuService.updateProductInfo(payload),
-
-    onSuccess: (_, payload) => {
-      queryClient.invalidateQueries({
-        queryKey: queryKeys.menu.detail(menuId),
       });
     },
   });

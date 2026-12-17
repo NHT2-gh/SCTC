@@ -1,9 +1,9 @@
 import { supabase } from "@/supabase/supabaseClients";
 import {
-  ItemOptionDetail,
   Menu,
   MenuItem,
   MenuItemOption,
+  MenuItemStatus,
   MenuLayoutItem,
   OptionType,
 } from "@/types/menu";
@@ -23,6 +23,7 @@ import {
   fixedOptionType,
 } from "@/_mocks/_setting/_product_detal_setting";
 import { ProductType } from "@/types/product";
+import { ProductGroupedMenuAdapter } from "@/adapters/product.adpater";
 
 class MenuService {
   private baseTable: string;
@@ -64,7 +65,6 @@ class MenuService {
         `,
       )
       .eq("menu_id", id)
-      .eq("is_active", true)
       .order("product(product_type)", {
         ascending: true,
       });
@@ -166,20 +166,17 @@ class MenuService {
     };
   }
 
-  async updateProductInfo(
-    data: Partial<ProductInfoValidation>,
+  async updateMenuItem(
+    id: string,
+    data: Partial<MenuItem>,
   ): Promise<MutationResult> {
     const query = supabase
-      .from("products")
+      .from(this.menuItemsTable)
       .update({
-        name: data.name,
-        selling_price: data.selling_price,
-        description: data.description,
-        image_url: data.image_url,
-        is_active: data.is_active,
-        product_type: data.product_type,
+        status: data.status,
+        updated_at: new Date().toISOString(),
       })
-      .eq("id", data.id);
+      .eq("id", id);
 
     const { error } = await query;
 
@@ -425,6 +422,32 @@ class MenuService {
         fixed: fiexedOptions.data,
         variant: variantOptions,
       },
+    };
+  }
+
+  async getMenuByProductIds(
+    productIds: string[],
+  ): Promise<
+    ResponseStandard<Map<string, { menu_items_id: string; menu: Menu }[]>>
+  > {
+    const query = supabase
+      .from(this.menuItemsTable)
+      .select(
+        `*,
+          menu:menus!inner(*),
+          product:products!inner(*)
+        `,
+      )
+      .in("product_id", productIds);
+
+    const { data, error } = await query;
+
+    if (error) handlePostgresError(error);
+    if (!data) return { success: true, data: new Map() };
+
+    return {
+      success: true,
+      data: ProductGroupedMenuAdapter(data) || new Map(),
     };
   }
 }

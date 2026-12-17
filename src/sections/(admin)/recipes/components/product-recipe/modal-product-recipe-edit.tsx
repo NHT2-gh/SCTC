@@ -164,7 +164,7 @@ export default function ModalProductRecipeEdit({
           isSuccess: false,
         });
 
-      await refetch();
+      refetch();
     }
 
     if (dirtyFields.note) {

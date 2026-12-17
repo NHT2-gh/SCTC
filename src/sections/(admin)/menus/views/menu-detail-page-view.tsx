@@ -5,7 +5,6 @@ import {
   useAddMenuItems,
   useDeleteMenuItems,
   useGetMenuDetail,
-  useUpdateProductInfo,
 } from "@/hooks/queries/use-menu";
 import { MainContainer } from "@/components/common/page-layout";
 import { ProductCard, DrinksSearchBox } from "../components";
@@ -15,7 +14,6 @@ import { mapErrorToMessage } from "@/lib/error/app-error";
 import { Button } from "@/components/ui/button";
 import { LayoutIcon } from "lucide-react";
 import { APP_ROUTES } from "@/config/app-routes";
-import { AddProductPageView } from "../../products/views";
 
 interface MenuDetailProps {
   id: string;
@@ -25,8 +23,9 @@ export default function MenuDetailPageView({ id }: MenuDetailProps) {
   const { data: menuItems, isLoading, refetch } = useGetMenuDetail(id);
   const addMenuItems = useAddMenuItems();
   const deleteMenuItems = useDeleteMenuItems();
-  const updateProductInfo = useUpdateProductInfo(id);
-  const [resultItemsSearch, setResultItemsSearch] = useState<string[]>([]);
+  const [resultItemsSearch, setResultItemsSearch] = useState<string[]>(
+    menuItems?.data.map((item) => item.id) || [],
+  );
 
   const handUpdateItems = useCallback(
     async (ids: string[]) => {
@@ -81,22 +80,6 @@ export default function MenuDetailPageView({ id }: MenuDetailProps) {
     [menuItems],
   );
 
-  const handleUpdateStatus = async (productId: string, value: boolean) => {
-    try {
-      const result = await updateProductInfo.mutateAsync({
-        id: productId,
-        is_active: value,
-      });
-
-      if (result.success) {
-        showToast.success({ title: "Cập nhật thành công" });
-        refetch();
-      }
-    } catch (error) {
-      showToast.error({ title: "Lỗi", description: mapErrorToMessage(error) });
-    }
-  };
-
   return (
     <MainContainer
       title={"Thiết lập Menu"}
@@ -127,31 +110,16 @@ export default function MenuDetailPageView({ id }: MenuDetailProps) {
           </Button>
         </Link>
       </div>
-      <details className="w-full mb-10">
-        <summary className="text-blue-400 float-end">New Product</summary>
-        <AddProductPageView />
-      </details>
 
-      <section className=" md:columns-3 gap-3">
-        {resultItemsSearch?.length > 0
-          ? menuItems?.data
-              ?.filter((item) => resultItemsSearch?.includes(item.product.id))
-              ?.map((item) => (
-                <ProductCard
-                  key={item.id}
-                  item={item}
-                  onChangeStatus={(id, is_active) =>
-                    handleUpdateStatus(id, is_active)
-                  }
-                />
-              ))
-          : menuItems?.data?.map((item) => (
+      <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+        {resultItemsSearch?.length > 0 &&
+          menuItems?.data
+            ?.filter((item) => resultItemsSearch?.includes(item.product.id))
+            ?.map((item) => (
               <ProductCard
                 key={item.id}
-                item={item}
-                onChangeStatus={(id, is_active) =>
-                  handleUpdateStatus(id, is_active)
-                }
+                menuItemInfo={item}
+                product={item.product}
               />
             ))}
       </section>
