@@ -4,13 +4,13 @@ import React, { useMemo } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { cn } from "@/lib/utils";
-import { MenuItemStatus, MenuLayoutItem } from "@/types/menu";
 import { APP_ROUTES } from "@/config/app-routes";
 import { MenuItemCard } from "@/components/menu";
 import { useUrlState } from "@/hooks/use-url-state";
 import CategoryTabs from "../components/category-tabs";
-import FloatingCartButton from "@/components/cart/floaing-cart-button";
 import CurrentOrders from "../components/current-orders";
+import { MenuItemStatus, MenuLayoutItem } from "@/types/menu";
+import FloatingCartButton from "@/components/cart/floaing-cart-button";
 
 interface MenuPageViewProps {
   menuLayout: MenuLayoutItem[];

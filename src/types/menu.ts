@@ -32,15 +32,15 @@ export const MenuItemStatusMapText: Record<MenuItemStatus, string> = {
 };
 
 export const OptionTypeMapText: Record<OptionType, string> = {
-  [OptionType.topping]: "Topping",
-  [OptionType.extra]: "Extra",
-  [OptionType.upgrade]: "Upgrade",
-  [OptionType.replace]: "Thay thế",
-  [OptionType.ice]: "Đá",
-  [OptionType.sweet]: "Độ ngọt",
-  [OptionType.alcoholic]: "Độ cồn",
+  [OptionType.topping]: "Thêm dô cho xôm",
+  [OptionType.extra]: "Chơi lớn",
+  [OptionType.upgrade]: "Lên đời",
+  [OptionType.replace]: "Đổi gió",
+  [OptionType.ice]: "Lạnh cỡ nào",
+  [OptionType.sweet]: "Ngọt cỡ nào",
+  [OptionType.alcoholic]: "Mạnh cỡ nào",
   [OptionType.variant]: "Độ bự",
-  [OptionType.other]: "Khác",
+  [OptionType.other]: "Ngoài kịch bản",
 };
 
 export type MenuType = keyof typeof MenuEnumType;

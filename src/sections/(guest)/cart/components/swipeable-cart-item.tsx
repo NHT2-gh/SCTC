@@ -33,10 +33,14 @@ export default function SwipeableCartItem({ item }: SwipeableCartItemProps) {
     setOffset(offset < -40 ? -80 : 0);
   }
   return (
-    <div className="relative overflow-hidden rounded-lg">
+    <div
+      aria-label="Vuốt sang phải để xóa món"
+      className="relative overflow-hidden rounded-lg"
+    >
       <button
         onClick={() => remove(item.id)}
         className="absolute right-0 top-0 h-full w-20 bg-[#8D1111] text-white"
+        aria-label="Xóa món"
       >
         <Trash2 className="size-5 mx-auto text-white" />
       </button>

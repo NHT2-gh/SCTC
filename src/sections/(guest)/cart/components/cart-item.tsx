@@ -18,7 +18,10 @@ export default function CartItem({ item }: { item: CartItem }) {
     );
 
   return (
-    <div className="cart-item w-full flex gap-3">
+    <div
+      aria-label="Thông tin món ăn trong giỏ hàng"
+      className="cart-item w-full flex gap-3"
+    >
       <div
         onClick={() => setEditCartItem(item.id)}
         className="size-[3.75rem] cursor-pointer aspect-square flex justify-center items-center rounded-lg"
@@ -45,10 +48,13 @@ export default function CartItem({ item }: { item: CartItem }) {
           <h2 className="text-base">{item.menu_item.product.name}</h2>
 
           {item.selected_options && item.selected_options.length > 0 && (
-            <p className="overflow-hidden space-x-0.5 text-nowrap max-w-[10.5625rem] text-ellipsis">
+            <p
+              // className="overflow-hidden space-x-0.5 text-nowrap max-w-[10.5625rem] text-ellipsis"
+              className="flex flex-col"
+            >
               {item.selected_options.map((option) => (
                 <span
-                  className="inline-flex text-[#6E6E6E] gap-0.5 after:content-[','] last:after:hidden"
+                  className="inline-flex text-[#6E6E6E] gap-0.5"
                   key={option.id}
                 >
                   {option.component_name}

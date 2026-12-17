@@ -240,7 +240,7 @@ export default function ProductInfo({
 
           <div className="space-y-2">
             <Label className={cn("text-black", delagothic.className)}>
-              Ghi chú
+              Thích gì ghi đó
             </Label>
             <Textarea
               className="border border-[#E2DDCD]"

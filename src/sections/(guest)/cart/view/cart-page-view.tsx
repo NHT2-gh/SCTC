@@ -20,12 +20,6 @@ export default function CartPageView() {
   const editBlock = useModal();
 
   useEffect(() => {
-    if (items.every((item) => item.menu_item.product === undefined)) {
-      clearCart();
-    }
-  }, []);
-
-  useEffect(() => {
     const itemEditting = items.find(
       (item) => String(item.id) === String(idItemEditing),
     );
